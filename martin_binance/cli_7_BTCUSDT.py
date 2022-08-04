@@ -7,7 +7,7 @@
 __author__ = "Jerry Fedorenko"
 __copyright__ = "Copyright © 2021 Jerry Fedorenko aka VM"
 __license__ = "MIT"
-__version__ = "1.1.0"
+__version__ = "1.1.2"
 __maintainer__ = "Jerry Fedorenko"
 __contact__ = "https://github.com/DogsTailFarmer"
 """
@@ -47,9 +47,9 @@ ex.GRID_MAX_COUNT = 5  # Maximum counts for placed grid orders
 ex.EXTRA_CHECK_ORDER_STATE = False  # Additional check for filled order(s), for (OKEX, )
 # Trade parameter
 ex.START_ON_BUY = True  # First cycle direction
-ex.AMOUNT_FIRST = Decimal('0.0')  # Deposit for Sale cycle in first currency
+ex.AMOUNT_FIRST = Decimal('0.3')  # Deposit for Sale cycle in first currency
 ex.USE_ALL_FIRST_FUND = False  # Use all available fund for first current
-ex.AMOUNT_SECOND = Decimal('500.0')  # Deposit for Buy cycle in second currency
+ex.AMOUNT_SECOND = Decimal('10000.0')  # Deposit for Buy cycle in second currency
 ex.PRICE_SHIFT = 0.05  # 'No market' shift price in % from current bid/ask price
 # Round pattern, set pattern 1.0123456789 or if not set used exchange settings
 ex.ROUND_BASE = str()
@@ -57,12 +57,12 @@ ex.ROUND_QUOTE = str()
 ex.PROFIT = Decimal('0.15')  # 0.15 - 0.85
 ex.PROFIT_MAX = Decimal('0.85')  # If set it is maximum adapted cycle profit
 ex.PROFIT_REVERSE = Decimal('0.5')  # 0.0 - 0.75, In Reverse cycle revenue portion of profit
-ex.OVER_PRICE = Decimal('0.9')  # Overlap price in one direction
+ex.OVER_PRICE = Decimal('0.6')  # Overlap price in one direction
 ex.ORDER_Q = 12  # Target grid orders quantity in moment
 ex.MARTIN = Decimal('10')  # 5-20, % increments volume of orders in the grid
 ex.SHIFT_GRID_DELAY = 15  # sec delay for shift grid action
 # Other
-ex.STATUS_DELAY = 5  # Minute between sending Tlg message about current status
+ex.STATUS_DELAY = 5  # Minute between sending Tlg message about current status, 0 - disable
 ex.GRID_ONLY = False  # Only place grid orders for buy/sell asset
 ex.LOG_LEVEL_NO_PRINT = []  # LogLevel.DEBUG Print for level over this list member
 # Parameter for calculate grid over price and grid orders quantity in set_trade_condition()
@@ -70,7 +70,7 @@ ex.LOG_LEVEL_NO_PRINT = []  # LogLevel.DEBUG Print for level over this list memb
 ex.ADAPTIVE_TRADE_CONDITION = True
 ex.BB_CANDLE_SIZE_IN_MINUTES = 60
 ex.BB_NUMBER_OF_CANDLES = 20
-ex.KBB = 2.5  # k for Bollinger Band
+ex.KBB = 2.0  # k for Bollinger Band
 ex.PROFIT_K = 2 * 0.75 / ex.KBB  # k for place profit in relation to BB value
 # Parameter for calculate price of grid orders by logarithmic scale
 # If -1 function is disabled, can take a value from 0 to infinity (in practice no more 1000)
@@ -80,12 +80,12 @@ ex.LINEAR_GRID_K = 100  # See 'Model of logarithmic grid.ods' for detail
 ex.ADX_CANDLE_SIZE_IN_MINUTES = 1
 ex.ADX_NUMBER_OF_CANDLES = 60
 ex.ADX_PERIOD = 14
-ex.ADX_THRESHOLD = 30  # ADX value that indicates a strong trend
+ex.ADX_THRESHOLD = 40  # ADX value that indicates a strong trend
 ex.ADX_PRICE_THRESHOLD = 0.05  # % Max price drift before release Hold reverse cycle
 # Start first as Reverse cycle, also set appropriate AMOUNT
 ex.REVERSE = False
-ex.REVERSE_TARGET_AMOUNT = 0.0
-ex.REVERSE_INIT_AMOUNT = Decimal('0.0')
+ex.REVERSE_TARGET_AMOUNT = Decimal('0')
+ex.REVERSE_INIT_AMOUNT = Decimal('0')
 ex.REVERSE_STOP = False  # Stop after ending reverse cycle
 ################################################################
 # DO NOT EDIT UNDER THIS LINE EXCEPT SYMBOL SET LINE         ###
@@ -124,11 +124,8 @@ if __name__ == "__main__" and STANDALONE:
     SYMBOL = 'BTCUSDT'
     #
     import logging.handlers
-    if len(sys.argv) > 1:
-        # For autoload last state
-        ex.LOAD_LAST_STATE = 1
-    else:
-        ex.LOAD_LAST_STATE = 0
+    # For autoload last state
+    ex.LOAD_LAST_STATE = 1 if len(sys.argv) > 1 else 0
     #
     FILE_LOG = f"{ex.LOG_PATH}mPw_{ex.ID_EXCHANGE}_{SYMBOL}.log"
     ex.FILE_LAST_STATE = f"{ex.LAST_STATE_PATH}{ex.ID_EXCHANGE}_{SYMBOL}.json"
