@@ -4,7 +4,7 @@ Free trading system for Binance SPOT API
 __author__ = "Jerry Fedorenko"
 __copyright__ = "Copyright © 2021 Jerry Fedorenko aka VM"
 __license__ = "MIT"
-__version__ = "1.2.7-1"
+__version__ = "1.2.8"
 __maintainer__ = "Jerry Fedorenko"
 __contact__ = "https://github.com/DogsTailFarmer"
 
@@ -33,7 +33,10 @@ else:
         LOG_PATH.mkdir(parents=True, exist_ok=True)
         LAST_STATE_PATH.mkdir(parents=True, exist_ok=True)
         shutil.copy(Path(Path(__file__).parent.absolute(), "ms_cfg.toml.template"), CONFIG_FILE)
-        shutil.copy(Path(Path(__file__).parent.absolute(), "funds_rate.db"), DB_FILE)
-        shutil.copy(Path(Path(__file__).parent.absolute(), "cli_7_BTCUSDT.py"), Path(WORK_PATH, "cli_7_BTCUSDT.py"))
+        shutil.copy(Path(Path(__file__).parent.absolute(), "funds_rate.db.template"), DB_FILE)
+        shutil.copy(Path(Path(__file__).parent.absolute(), "cli_7_BTCUSDT.py.template"),
+                    Path(WORK_PATH, "cli_7_BTCUSDT.py"))
+        shutil.copy(Path(Path(__file__).parent.absolute(), "cli_10_AAABBB.py.template"),
+                    Path(WORK_PATH, "cli_10_AAABBB.py"))
         print(f"Before first run setup parameters in {CONFIG_FILE}")
         raise SystemExit(1)
